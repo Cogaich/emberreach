@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Emberreach · The Lantern Post</title><link rel="icon" href="data:,"><link rel="stylesheet" href="chartroom.css"></head>
+<body><canvas id="world" aria-label="Emberreach archipelago"></canvas>
+<div id="hud">
+<header><div class="seal"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 2l4 10 8 5-3 3-1 17-8 8-8-8-1-17-3-3 8-5z" fill="none" stroke="currentColor" stroke-width="2"/><path d="M24 18c2 6 7 9 4 14-2 4-8 4-9-1-1-4 3-7 5-13z" fill="currentColor"/></svg></div><div><small>THE LANTERN POST</small><h1>EMBERREACH</h1></div></header>
+<div id="bearing"><span id="directions"></span><i>◆</i></div>
+<aside id="clock"><small>◒ &nbsp; NIGHTFALL IN</small><strong id="remaining">08:00</strong><div class="timebar"><i></i></div></aside>
+<div id="landmark"></div>
+<div id="minibox"><div class="maphead"><b>COASTAL SURVEY</b><kbd>M</kbd></div><canvas id="mini" width="224" height="128"></canvas><div class="mapfoot"><span id="mode">UNDER SAIL</span><span>CH. 07</span></div></div>
+<div id="guide"><div id="action"></div><div id="hint"></div><div id="energy" aria-label="Stamina" title="Stamina"><i></i></div></div>
+<section id="task"><small>✦ &nbsp; ACTIVE DISPATCH</small><h2 id="objective"></h2><div id="address"></div><footer><span id="parcel"></span><span id="lights"></span></footer></section>
+</div><div id="overlay" hidden></div>
+<script src="vendor/three.min.js"></script>
+<script src="src/island-register.js"></script><script src="src/mesh-workshop.js"></script>
+<script src="src/dusk-sea.js"></script><script src="src/harbour-craft.js"></script>
+<script src="src/island-architecture.js"></script><script src="src/leviathan.js"></script>
+<script src="src/harbour-sound.js"></script><script src="src/nautical-chart.js"></script>
+<script src="src/courier-voyage.js"></script><script src="src/chartroom-hud.js"></script></body></html>
