@@ -61,7 +61,14 @@ function tower(g,i,index){
   for(let j=0;j<3;j++)box(p,ink,.05,4+j*4,1.85-j*.2,.47,1,.18);
   const lamp=group(scene,i.x-5,20.1,i.z-7);
   const lens=tube(lamp,'#fff6a7',0,0,0,1.27,1.27,1.65,8,true);
-  const beam=new T.Mesh(new T.ConeGeometry(5.4,65,16,1,true),new T.MeshBasicMaterial({color:'#ffdd8d',transparent:true,opacity:.115,depthWrite:false,side:T.DoubleSide}));
+  halo(lamp,0,0,0,16,'#ffb343');
+  const beam=new T.Mesh(new T.ConeGeometry(6,65,24,1,true),new T.ShaderMaterial({
+    transparent:true,depthWrite:false,side:T.DoubleSide,blending:T.AdditiveBlending,
+    vertexShader:`varying float strength;
+      void main(){strength=uv.y;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}`,
+    fragmentShader:`varying float strength;
+      void main(){gl_FragColor=vec4(1.,.75,.34,.26*strength*strength);}`
+  }));
   beam.rotation.z=Math.PI/2;beam.position.x=32.5;lamp.add(beam);lamp.visible=false;
   beacons[index]=lamp;
 }
@@ -85,10 +92,11 @@ function whalebones(g){
 }
 function windmill(g,i){
   const p=group(g,6,2.6,-6);tube(p,'#dcc79e',0,4,0,1.55,2.55,8,8);tube(p,'#944831',0,8.9,0,0,2,2.2,8);
-  const hub=group(scene,i.x+6,9.6,i.z-4);
+  p.scale.y=1.55;
+  const hub=group(scene,i.x+6,13.45,i.z-4);
   for(let j=0;j<4;j++){const arm=group(hub);arm.rotation.z=j*Math.PI/2;box(arm,'#634c38',0,2.7,0,.16,5.5,.2);box(arm,cream,.47,3.4,.02,.85,3.65,.09);
     for(let h=2;h<5.1;h+=.57)box(arm,'#986e47',.46,h,.11,.92,.08,.08)}
-  bake(hub);rotors.push(hub);
+  bake(hub);hub.scale.setScalar(1.55);rotors.push(hub);
 }
 function makeIsland(i,index){
   const g=group(scene,i.x,0,i.z);buildCoast(g,i);
@@ -128,5 +136,6 @@ function makeIsland(i,index){
     stopMarkers.push(marker);
   });
   bake(g);
+  for(const x of [-3,3])halo(g,x+.59,4.99,8.22,4,'#ff982c');
 }
 islands.forEach(makeIsland);

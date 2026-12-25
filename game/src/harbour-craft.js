@@ -1,7 +1,7 @@
 function lantern(p,x,y,z,s=1){
   const g=group(p,x,y,z);g.scale.setScalar(s);
   tube(g,ink,0,-.29,0,.26,.19,.12,6);
-  tube(g,'#ffbc53',0,0,0,.22,.19,.5,6,true);
+  tube(g,'#fff3a2',0,0,0,.22,.19,.5,6,true);
   tube(g,ink,0,.31,0,.07,.31,.15,6);
   for(let j=0;j<3;j++){const a=j*2.094;rod(g,brass,[.2*Math.cos(a),-.27,.2*Math.sin(a)],[.23*Math.cos(a),.26,.23*Math.sin(a)],.023)}
   return g;
@@ -16,7 +16,8 @@ function courierModel(){
   tube(p,'#374c4c',0,2.26,0,.26,.59,.12,9);tube(p,'#c58643',0,2.44,0,.17,.36,.33,9);
   box(p,'#75482f',-.32,1.12,.42,.54,.54,.23);
   rod(p,'#363f3c',[.44,1.62,0],[.8,1.2,-.32],.15);
-  lantern(p,.81,.91,-.32,.75);bake(p);return p;
+  lantern(p,.81,.91,-.32,.75);bake(p);
+  halo(p,.81,.91,-.18,1.6,'#ff9124');return p;
 }
 function packetBoat(){
   const b=group(), sections=[[-3.35,.08,.9],[-2.15,.98,.53],[.65,1.21,.48],[2.5,.88,.6],[2.88,.55,.69]];
@@ -40,6 +41,9 @@ function packetBoat(){
   rod(b,cream,[-1.62,2.2,-1.1],[-1.05,.51,.8],.026);
   rod(b,cream,[.78,4.55,-1.1],[.86,.55,1.82],.03);
   box(b,'#805934',-.51,.75,1.77,.72,.56,.63);box(b,cream,-.51,1.04,1.77,.13,.05,.67);
-  rod(b,ink,[.68,.5,2.05],[.68,1.97,2.05],.055);lantern(b,.68,1.66,2.05);
-  bake(b);return b;
+  rod(b,ink,[.68,.5,2.05],[.68,1.97,2.05],.055);lantern(b,.68,1.66,2.05,1.25);
+  bake(b);
+  halo(b,.68,1.66,2.32,2.7,'#ff851c');
+  halo(b,.68,1.66,2.34,1.3,'#ffbb42');
+  return b;
 }

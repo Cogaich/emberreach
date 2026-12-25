@@ -34,7 +34,8 @@ function drawHud(){
   $('parcel').textContent='▣  '+delivered+' / 6  PARCELS';$('lights').textContent='✦  '+beaconsLit+' / 3  LIGHTS';
   const way=s?distance(player,s):0;
   $('objective').textContent=s?(s.n===2?'Kindle the light':s.i.parcels[s.n]):'Route complete';
-  $('address').textContent=s?s.i.name+'  ·  '+(s.n===2?'Beacon':s.i.people[s.n].split(',')[0])+'  ·  '+Math.round(way)+' m':'All ports accounted for';
+  $('address').textContent=s?s.i.name+'  ·  '+(s.n===2?'Beacon':s.i.people[s.n].split(',')[0]):'All ports accounted for';
+  $('range').textContent=s?Math.round(way)+' m':'';
   $('mode').textContent=player.sailing?(wakeCurrent()?'TIDEBACK CURRENT':'UNDER SAIL'):'ON FOOT · '+player.island.mark;
   $('action').textContent=a?'E   '+a.label:'';
   const tutorials=['WASD  travel   ·   Click + mouse  look','Approach a shore and press E to land','Walk to a gold seal and press E to hand over a parcel','M  chart a course   ·   Shift  sprint ashore','Return to your boat and press E to cast off','P  pause   ·   U  mute'];
@@ -46,7 +47,9 @@ function drawHud(){
     const toBoat=!player.sailing&&s.i!==player.island;
     const p=(toBoat?new T.Vector3(boatPlace.x,4,boatPlace.z):new T.Vector3(s.x,s.n===2?25:7.5,s.z)).project(camera);
     if(Math.abs(p.x)<.81&&p.y>-.45&&p.y<.65&&p.z<1&&p.z>0){
-      tag.style.display='block';tag.style.left=(p.x+1)*50+'%';tag.style.top=(1-p.y)*50+'%';
+      tag.style.display='block';// Offset distant labels into open water beside the port.
+      const offset=player.sailing&&way>35?(p.x>0?14:-14):0;
+      tag.style.left=T.MathUtils.clamp((p.x+1)*50+offset,10,90)+'%';tag.style.top=((1-p.y)*50+(offset?17:0))+'%';
       tag.textContent=toBoat?'MOORING · '+Math.round(distance(player,boatPlace))+' m':(player.sailing?s.i.name:s.n===2?'Lighthouse':s.i.people[s.n].split(',')[0]).toUpperCase()+' · '+Math.round(way)+' m';
     }
   }

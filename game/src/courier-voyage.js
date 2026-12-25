@@ -1,9 +1,11 @@
 const renderer=new T.WebGLRenderer({canvas:document.querySelector('#world'),antialias:true,powerPreference:'high-performance'});
 const camera=new T.PerspectiveCamera(57,1,.18,760);
 const boat=packetBoat(), courier=courierModel(), lampLight=new T.PointLight('#ffac46',23,9);
+const sternLight=new T.PointLight('#ff8822',12,5);
 scene.add(lampLight);
+boat.add(sternLight);sternLight.position.set(.63,1.58,2.4);
 const player={x:0,z:75,facing:0,sailing:true,island:null,stamina:1,vx:0,vz:0};
-let boatPlace={x:0,z:75},elapsed=0,wall=0,yaw=0,pitch=.22,screen='',selected=0;
+let boatPlace={x:0,z:75},elapsed=0,wall=0,yaw=0,pitch=.14,screen='',selected=0;
 let notice='',noticeUntil=0,previous=performance.now(),stepClock=0;
 const finished=new Set(),keys=new Set(),nightLimit=480;
 const $=id=>document.getElementById(id);
@@ -103,10 +105,11 @@ function frameVoyage(now){
   atmosphere.speed.value=player.sailing?Math.min(1,Math.hypot(player.vx,player.vz)/8):0;
   sky.position.copy(camera.position);atmosphere.time.value=wall;atmosphere.night.value=elapsed/nightLimit;
   skylight.intensity=1.65-.62*atmosphere.night.value;sundown.intensity=2.15-1.25*atmosphere.night.value;
+  camera.updateMatrixWorld();
   drawHud();renderer.render(scene,camera);
 }
 function resizeWorld(){renderer.setPixelRatio(Math.min(devicePixelRatio,1.5));renderer.setSize(innerWidth,innerHeight,false);camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix()}
-resizeWorld();addEventListener('resize',resizeWorld);camera.position.set(0,6,87);
+resizeWorld();addEventListener('resize',resizeWorld);camera.position.set(0,5,86.8);
 addEventListener('keydown',e=>{
   if(e.code==='Space'||e.code.startsWith('Arrow'))e.preventDefault();
   if(e.repeat)return;hearHarbour();

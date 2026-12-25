@@ -43,3 +43,21 @@ function bake(p) {
 let seed=8147;
 function random(){seed=(Math.imul(seed,1664525)+1013904223)>>>0;return seed/4294967296}
 const ink='#203940', brass='#e2a249', gold='#ffcf72', ember='#d65730', cream='#f0d8aa';
+
+// Shared radial falloff for lantern glass, eyes and lighthouse lenses.
+const haloTexture=(()=>{
+  const canvas=document.createElement('canvas');
+  canvas.width=canvas.height=128;
+  const c=canvas.getContext('2d'),gradient=c.createRadialGradient(64,64,0,64,64,64);
+  for(const [r,a] of [[0,1],[.12,.72],[.32,.29],[.65,.07],[1,0]])
+    gradient.addColorStop(r,'rgba(255,255,255,'+a+')');
+  c.fillStyle=gradient;c.fillRect(0,0,128,128);
+  return new T.CanvasTexture(canvas);
+})();
+function halo(parent,x,y,z,size,color,opacity=1){
+  const glow=new T.Sprite(new T.SpriteMaterial({
+    map:haloTexture,color,opacity,blending:T.AdditiveBlending,depthWrite:false
+  }));
+  glow.position.set(x,y,z);glow.scale.set(size,size,1);parent.add(glow);
+  return glow;
+}
